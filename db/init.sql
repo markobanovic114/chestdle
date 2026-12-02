@@ -1,0 +1,1 @@
+-- tablice bi kao trebale ic ovde
