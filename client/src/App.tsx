@@ -2,7 +2,7 @@
 import './App.css'
 
 function App() {
-  const cells = Array.from({ length: 30 })
+  const cells = Array.from({ length: 225 })
   /*ej*/
   return(
     <div className="grid">
