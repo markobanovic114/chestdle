@@ -3,7 +3,7 @@ import './App.css'
 
 function App() {
   const cells = Array.from({ length: 30 })
-  
+  /*ej*/
   return(
     <div className="grid">
       {cells.map((_, i) => (
