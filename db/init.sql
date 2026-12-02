@@ -1,1 +1,1 @@
--- tablice bi kao trebale ic ovde
+-- marko je pedercina nemojte da ovo vidi hahahahhaah pre smisno ej brate kako si a evo ide sta ima kod tebe a znas ti mene zene dica kosilica i te seme hahahahah ti si pedofil btw ode idu tablice
