@@ -2,7 +2,7 @@
 import './App.css'
 
 function App() {
-  const cells = Array.from({ length: 40 })
+  const cells = Array.from({ length: 30 })
   
   return(
     <div className="grid">
