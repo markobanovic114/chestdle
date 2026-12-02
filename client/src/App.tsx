@@ -24,7 +24,7 @@ function App() {
         <button
           type="button"
           className="counter"
-          onClick={() => alert("smrdis jako")}
+          onClick={() => setCount((count) => count + 1)}
         >
           Count is {count}
         </button>
