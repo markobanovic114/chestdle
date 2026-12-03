@@ -3,7 +3,6 @@ import './DrawLevel.css'
 
 function DrawLevel() {
   const cells = Array.from({ length: createLevel() })
-  /*ej*/
   return(
     <div className="grid">
       {cells.map((_, i) => (
