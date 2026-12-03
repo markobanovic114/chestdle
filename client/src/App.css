@@ -1,0 +1,13 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(15, 1fr);
+  width: 70%;
+  gap: 0px;
+  justify-content: center;
+  margin: 3% auto; 
+}
+
+.cell {
+  aspect-ratio: 1 / 1;
+  border: 1px solid #888;
+}

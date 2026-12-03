@@ -1,10 +1,13 @@
+import { createLevel } from '@chestdle/shared';
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
-import App from './DrawLevel.tsx'
+import DrawLevel from './DrawLevel.tsx'
+
 
 createRoot(document.getElementById('root')!).render(
+  
   <StrictMode>
-    <App />
+    <DrawLevel level={createLevel()} />
   </StrictMode>,
 )
