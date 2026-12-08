@@ -20,7 +20,7 @@
 <!-- ABOUT THE PROJECT -->
 ## O projektu
 
-Chestdle logička je web igra u kojoj igrač svaki dan dobiva nasumično generiranu sobu na mreži od 20 x 20 polja u kojoj mora doći od donjeg reda do škrinje u gornjem redu u što manje koraka.
+Chestdle logička je web igra u kojoj igrač svaki dan dobiva nasumično generiranu sobu na mreži od 15 x 15 polja u kojoj mora doći od donjeg reda do škrinje u gornjem redu u što manje koraka.
 
 Kretanje je moguće u 4 kardinalna smjera. Sobu čine zidovi kao prepreke, jedan par vrata koja djeluju kao" teleporter" između dva zida, novčići koji svaki oduzimaju 3 od ukupnog rezultata te šiljci koji blokiraju prolaz na svaki drugi korak.
 
