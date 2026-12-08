@@ -1,0 +1,85 @@
+.app {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Zaglavlje ---------- */
+.app-header {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  margin-bottom: 5vh;
+}
+
+.app-header-inner {
+  max-width: 1400px;
+  height: var(--header-h);
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.app-title {
+  font-size: 20px;
+  font-family: var(--font-sans);
+}
+
+.btn-secondary {
+  padding: 6px 14px;
+  background: transparent;
+  color: var(--text-h);
+  border-color: var(--border);
+}
+
+.btn-secondary:hover {
+  border-color: var(--text-h);
+  opacity: 1;
+}
+
+/* ---------- Igra ---------- */
+.game {
+  --board-size: min(max(260px, calc(100svh - var(--header-h) - 200px)), 720px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.game-status,
+.game-controls {
+  width: 100%;
+  max-width: var(--board-size);
+}
+
+.board {
+  width: min(100%, var(--board-size));
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+}
+
+/* ---------- Podnožje ---------- */
+.app-footer {
+  margin-top: 5%;
+  border-top: 1px solid var(--border);
+  padding: 1%;
+  color: var(--muted);
+}
+
+.app-nav {
+  display: flex;
+  flex-direction: row;
+  justify-content: right;
+  gap: 90%;
+}
+
+/* ---------- Mali mobiteli ---------- */
+@media (max-width: 480px) {
+  .board {
+    padding: 4px;
+  }
+}
