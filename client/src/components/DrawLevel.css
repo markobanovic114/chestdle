@@ -1,0 +1,17 @@
+.grid {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  gap: 1px;
+  padding: 1px;
+  background: var(--cell-border);
+}
+
+.cell {
+  background: var(--cell-bg);
+  cursor: pointer;
+}
+
+.cell:hover {
+  background: var(--cell-hover);
+}
