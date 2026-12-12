@@ -2,6 +2,7 @@
   min-height: 100svh;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
 }
 
 /* ---------- Zaglavlje ---------- */
@@ -64,9 +65,10 @@
 
 /* ---------- Podnožje ---------- */
 .app-footer {
+  max-height: 10%;
   margin-top: 5%;
   border-top: 1px solid var(--border);
-  padding: 1%;
+  padding: 1% 0;
   color: var(--muted);
 }
 
@@ -75,6 +77,23 @@
   flex-direction: row;
   justify-content: right;
   gap: 90%;
+}
+
+/* ---------- Player / Chest ---------- */
+.player {
+  width: 60%;
+  height: 60%;
+  background-color: var(--player-color);
+  border-radius: 50%;
+  transition: transform 0.3s ease-in-out;
+}
+
+.chest {
+  width: 60%;
+  height: 60%;
+  background-color: var(--chest-color);
+  border-radius: 50%;
+  transition: transform 0.3s ease-in-out;
 }
 
 /* ---------- Mali mobiteli ---------- */
