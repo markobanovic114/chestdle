@@ -80,20 +80,20 @@
 }
 
 /* ---------- Player / Chest ---------- */
-.player {
+.player,
+.chest {
   width: 60%;
   height: 60%;
-  background-color: var(--player-color);
   border-radius: 50%;
   transition: transform 0.3s ease-in-out;
 }
 
+.player {
+  background-color: var(--player-color);
+}
+
 .chest {
-  width: 60%;
-  height: 60%;
   background-color: var(--chest-color);
-  border-radius: 50%;
-  transition: transform 0.3s ease-in-out;
 }
 
 /* ---------- Mali mobiteli ---------- */
