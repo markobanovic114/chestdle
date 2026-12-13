@@ -26,7 +26,7 @@ Kretanje je moguće u 4 kardinalna smjera. Sobu čine zidovi kao prepreke, jedan
 
 Sustav ima vlastiti algoritam za stvaranje soba i vlastiti algoritam za pronalazak optimalnog puta. Prvi algoritam stvara sobu koja je ista za sve igrače na taj dan i uvijek ima rješenje. Drugi algoritam pretražuje sva moguća stanja igre i određuje najbolji mogući rezultat. Pri predaji svog rješenja, igrač dobiva dinamičku statistiku riješenosti sobe na taj dan, koja uključuje i rezultate drugih igrača. 
 
-test
+
 
 ### Napravljeno sa
 
