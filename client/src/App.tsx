@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { GRID_SIZE } from "@chestdle/shared";
-import DrawLevel from "./components/DrawLevel.tsx";
+import DrawLevel, { RandomColumn } from "./components/DrawLevel.tsx";
 import HowToPlay from "./components/HowToPlay.tsx";
 import {
   type Cell,
@@ -11,22 +11,17 @@ import {
   toDisplayCell,
 } from "./components/movement.ts";
 import "./App.css";
+import Sideboard from "./components/Sideboard.tsx";
 
 type Game = {
   player: Cell;
   chest: Cell;
-  /** Every cell the player has stood on, starting cell included. */
   path: Cell[];
 };
 
-function randomColumn(): number {
-  return Math.floor(Math.random() * GRID_SIZE);
-}
-
-/** Player starts somewhere on the bottom row, the chest is somewhere on the top row. */
 function newGame(): Game {
-  const player = { x: randomColumn(), y: GRID_SIZE - 1 };
-  const chest = { x: randomColumn(), y: 0 };
+  const player = { x: RandomColumn(), y: GRID_SIZE - 1 };
+  const chest = { x: RandomColumn(), y: 0 };
   return { player, chest, path: [player] };
 }
 
@@ -35,8 +30,6 @@ function App() {
   const [game, setGame] = useState(newGame);
   const won = sameCell(game.player, game.chest);
 
-  // Moves the player to wherever `getNext` says. If it returns null the move is not allowed.
-  // The updater only builds new state and changes nothing outside it, so it is safe under StrictMode.
   const move = useCallback((getNext: (from: Cell) => Cell | null) => {
     setGame((g) => {
       const next = getNext(g.player);
@@ -44,19 +37,17 @@ function App() {
     });
   }, []);
 
-  // Arrow keys: register the listener once, remove it when the component goes away.
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const key = e.key;
       if (!isArrowKey(key)) return;
-      e.preventDefault(); // stop the page from scrolling
+      e.preventDefault();
       move((from) => stepWithKey(from, key));
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [move]);
 
-  // Player reached the chest: show the path, then start a new game.
   useEffect(() => {
     if (!won) return;
     console.log("Lista poteza:", game.path.map(toDisplayCell));
@@ -80,6 +71,7 @@ function App() {
             onCellClick={(clicked) => move((from) => stepToCell(from, clicked))}
           />
         </div>
+        <Sideboard steps={game.path.length - 1} />
       </div>
 
       <footer className="app-footer">

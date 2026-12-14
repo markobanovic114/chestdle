@@ -8,8 +8,10 @@ export type DrawLevelProps = {
   onCellClick: (cell: Cell) => void;
 };
 
-// Every cell of the board, row by row: cell number i sits in column i % GRID_SIZE and row floor(i / GRID_SIZE).
-// For GRID_SIZE = 15: i = 0..14 is the top row, i = 15..29 the next one, and so on.
+export function RandomColumn(): number {
+  return Math.floor(Math.random() * GRID_SIZE);
+}
+
 const cells: Cell[] = Array.from({ length: GRID_SIZE * GRID_SIZE }, (_, i) => ({
   x: i % GRID_SIZE,
   y: Math.floor(i / GRID_SIZE),
