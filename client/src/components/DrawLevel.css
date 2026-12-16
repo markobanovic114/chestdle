@@ -18,3 +18,9 @@
 .cell:hover {
   background: var(--cell-hover);
 }
+
+.cell.wall,
+.cell.wall:hover {
+  background: var(--wall-color);
+  cursor: default;
+}
