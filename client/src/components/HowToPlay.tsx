@@ -23,7 +23,6 @@ function HowToPlay({ open, onClose }: HowToPlayProps) {
       className="howto"
       aria-labelledby="howto-title"
       onClose={onClose}
-      // Clicking the dimmed area around the box closes it.
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose()
       }}
@@ -32,12 +31,12 @@ function HowToPlay({ open, onClose }: HowToPlayProps) {
         <div className="howto-header">
           <h2 id="howto-title">Kako igrati</h2>
           <button type="button" className="howto-close" onClick={onClose} aria-label="Zatvori">
-            ×
+            x
           </button>
         </div>
 
         <p>
-          Svaki dan dobivaš novu sobu na mreži od {GRID_SIZE} × {GRID_SIZE} polja. Soba je ista
+          Svaki dan dobivaš novu sobu na mreži od {GRID_SIZE} x {GRID_SIZE} polja. Soba je ista
           za sve igrače.
         </p>
 
@@ -59,9 +58,6 @@ function HowToPlay({ open, onClose }: HowToPlayProps) {
           </li>
           <li>
             <strong>Novčić</strong> oduzima 3 od tvog ukupnog rezultata.
-          </li>
-          <li>
-            <strong>Šiljci</strong> blokiraju prolaz na svaki drugi korak.
           </li>
           <li>
             <strong>Škrinja</strong> je cilj u gornjem redu.

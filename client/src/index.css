@@ -18,6 +18,7 @@
 
   --player-color: #ff0000;
   --chest-color: #ffd700;
+  --wall-color: #57534e;
 
   font: 16px/1.5 var(--sans);
   color: var(--text);
