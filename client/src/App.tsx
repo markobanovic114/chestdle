@@ -11,20 +11,18 @@ import {
 } from "./components/movement.ts";
 import "./App.css";
 import Sideboard from "./components/Sideboard.tsx";
-import { NewGame } from "./components/GenerateLevel.tsx";
-import { WALL } from "./components/GenerateLevel.tsx"
+import { NewGame, makeMove, score } from "../../server/src/GenerateLevel.tsx";
+import { solve } from "../../server/src/solver.ts";
 
 function App() {
   const [showHowTo, setShowHowTo] = useState(false);
   const [game, setGame] = useState(NewGame);
+  // Najbolje moguće rješenje sobe, izračunato jednom na početku igre.
+  const [best, setBest] = useState(() => solve(NewGame()));
   const won = sameCell(game.player, game.chest);
 
   const move = useCallback((getNext: (from: Cell) => Cell | null) => {
-    setGame((g) => {
-      const next = getNext(g.player);
-      if (!next || g.grid[next.y][next.x] === WALL) return g;
-      return { ...g, player: next, path: [...g.path, next] };
-    });
+    setGame((g) => makeMove(g, getNext(g.player)));
   }, []);
 
   useEffect(() => {
@@ -41,9 +39,16 @@ function App() {
   useEffect(() => {
     if (!won) return;
     console.log("Lista poteza:", game.path.map(toDisplayCell));
-    alert("Čestitamo! Pronašli ste kovčeg!");
-    setGame(NewGame());
-  }, [won, game.path]);
+    if (best) console.log("Najbolji put:", best.path.map(toDisplayCell));
+    alert(
+      `Čestitamo! Pronašli ste kovčeg!\n` +
+        `Vaš rezultat: ${score(game)}` +
+        (best ? `\nNajbolji mogući rezultat: ${best.score}` : ""),
+    );
+    const next = NewGame();
+    setGame(next);
+    setBest(solve(next));
+  }, [won, game, best]);
 
   return (
     <div className="app">
@@ -59,10 +64,15 @@ function App() {
             grid={game.grid}
             player={game.player}
             chest={game.chest}
+            coins={game.coins}
             onCellClick={(clicked) => move((from) => stepToCell(from, clicked))}
           />
         </div>
-        <Sideboard steps={game.path.length - 1} />
+        <Sideboard
+          coins={game.coinsCollected}
+          steps={game.path.length - 1}
+          score={score(game)}
+        />
       </div>
 
       <footer className="app-footer">

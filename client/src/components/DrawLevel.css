@@ -24,3 +24,12 @@
   background: var(--wall-color);
   cursor: default;
 }
+
+.cell.door {
+  background: var(--door-color);
+}
+
+.cell.door:hover {
+  background: var(--door-color);
+  opacity: 0.85;
+}
