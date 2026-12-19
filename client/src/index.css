@@ -19,6 +19,8 @@
   --player-color: #ff0000;
   --chest-color: #ffd700;
   --wall-color: #57534e;
+  --door-color: #8b5cf6;
+  --coin-color: #f59e0b;
 
   font: 16px/1.5 var(--sans);
   color: var(--text);
